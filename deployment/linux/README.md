@@ -30,10 +30,10 @@ Only one installation per host is supported by this package.
 
 ### Automatic dependency setup
 
-Use the **current Git checkout** for this feature. The original v0.4.0
-installer archive requires manual prerequisite setup. On Ubuntu 22.04, 24.04
-and 26.04 LTS with systemd, install Git, Python and the host NVIDIA driver
-first. Run `nvidia-smi` to check the GPU. Start `./install.sh` as the account
+Use the **v0.4.1 or later installer** or the current Git checkout. On Ubuntu
+22.04, 24.04 and 26.04 LTS with systemd, install Python and the host NVIDIA
+driver first. Git is only needed for the checkout method. Run `nvidia-smi`
+to check the GPU. Start `./install.sh` as the account
 that will manage the service, not with `sudo`.
 
 1. The wizard reports each check separately. If packages are missing, review
@@ -91,7 +91,7 @@ automatic source ZIP.
 Use an empty download folder and set VERSION to the release number without the leading v:
 
 ```sh
-VERSION=0.4.0
+VERSION=0.4.1
 sha256sum -c "directplay-ai-$VERSION-linux-x64.tar.gz.sha256" || exit 1
 tar -xzf "directplay-ai-$VERSION-linux-x64.tar.gz"
 ```

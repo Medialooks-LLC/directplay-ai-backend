@@ -14,7 +14,7 @@ Search your video archive by describing a scene in English or Russian. The serve
 
 ## Install and connect
 
-On the Linux server, open a terminal and run:
+On the Linux server, [verify and extract the release archive](deployment/linux/README.md#install-from-a-release-archive) and run `./install.sh` in the extracted folder. Alternatively, use Git:
 
 ```sh
 git clone https://github.com/Medialooks-LLC/directplay-ai-backend.git
@@ -28,7 +28,7 @@ Install the NVIDIA driver first and run the wizard as your normal account, not w
 
 Already cloned? Run `git pull --ff-only` on `main` before starting the wizard. This refreshes the installer and documentation without [updating the running server](deployment/linux/README.md#update-and-back-up).
 
-The wizard verifies the latest stable release and uses its exact Docker image. For a specific version or a server without Git, [install from a release archive](deployment/linux/README.md#install-from-a-release-archive).
+The Git checkout verifies the latest stable release. The extracted installer uses the version you downloaded. Both use a Docker image pinned by digest.
 
 1. Enter the recordings folder, choose **lan** for a separate workstation and select **warmup** to start the server and download the search model. Restrict access to trusted clients.
 2. In Direct Play, open **Settings > AI Search**. Enter the server URL shown by the installer and the contents of `~/directplay-ai/secrets/api-token` (default location). Select **Check server**, then **Save settings**.
